@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Experience — Lenox Kasa</title>
+  <meta name="description" content="Work and research experience of Lenox Kasa in AI and software." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%236c5ce7%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27monospace%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3Elk%3C/text%3E%3C/svg%3E" />
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">lk<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="experience.html" class="active">Experience</a></li>
+        <li><a href="projects/index.html">Projects</a></li>
+        <li><a href="index.html#academic">Academic</a></li>
+        <li><a href="index.html#cv">CV</a></li>
+        <li><button class="theme-btn" onclick="toggleTheme()">☀</button></li>
+      </ul>
+      <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <div class="projects-header">
+      <p class="section-eyebrow">// work</p>
+      <h1>Experience</h1>
+      <p>Work and research in AI and software.</p>
+    </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">Sep 2026 &mdash;<br>Mar 2027</div>
+          <div class="timeline-content">
+            <h3>AI Strategist Intern</h3>
+            <p class="inst">BMW Group, AI Strategy team &middot; Munich</p>
+            <p>AI R&amp;D as a hands-on AI engineer: AI agents for employee productivity and automated research of AI trends.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Jan &mdash;<br>Apr 2026</div>
+          <div class="timeline-content">
+            <h3>Student Researcher &mdash; Mechanistic Interpretability</h3>
+            <p class="inst">Area Science Park &middot; Trieste</p>
+            <p>Research on transformer interpretability, continued after a course project; paper in preparation.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2024 &mdash;<br>2025</div>
+          <div class="timeline-content">
+            <h3>Freelance Web Developer</h3>
+            <p class="inst">Self-employed</p>
+            <p>Websites for small clients with Framer, HTML/CSS and Python.</p>
+          </div>
+        </div>
+      </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Lenox Kasa &mdash; <a href="https://github.com/lennyka">github.com/lennyka</a></p>
+  </footer>
+
+  <script>
+    // Theme
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      const icon = next === 'dark' ? '☀' : '☾';
+      document.querySelectorAll('.theme-btn, .theme-fab').forEach(b => b.textContent = icon);
+      localStorage.setItem('theme', next);
+    }
+    // Hamburger
+    function toggleMenu() {
+      const links = document.querySelector('.nav-links');
+      const btn = document.getElementById('hamburger');
+      links.classList.toggle('open');
+      btn.classList.toggle('open');
+    }
+    // Close menu when a link is clicked
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', () => {
+          document.querySelector('.nav-links').classList.remove('open');
+          document.getElementById('hamburger').classList.remove('open');
+        });
+      });
+      // Restore theme
+      const saved = localStorage.getItem('theme');
+      const theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+        const icon = theme === 'dark' ? '☀' : '☾';
+        document.querySelectorAll('.theme-btn, .theme-fab').forEach(b => b.textContent = icon);
+    });
+  </script>
+
+  <button class="theme-fab" id="theme-fab" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
+</body>
+
+</html>

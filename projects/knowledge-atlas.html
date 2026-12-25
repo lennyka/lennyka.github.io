@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Knowledge Atlas — Lenox Kasa</title>
+  <meta name="description" content="A personal study tool that turns Markdown notes into a book and an interactive concept graph." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%236c5ce7%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27monospace%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3Elk%3C/text%3E%3C/svg%3E" />
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../style.css" />
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">lk<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../experience.html">Experience</a></li>
+        <li><a href="index.html" class="active">Projects</a></li>
+        <li><a href="../index.html#academic">Academic</a></li>
+        <li><a href="../index.html#cv">CV</a></li>
+        <li><button class="theme-btn" onclick="toggleTheme()">☀</button></li>
+      </ul>
+      <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="project-detail">
+
+      <a href="index.html" class="back-link">← Back to projects</a>
+
+      <h1>Knowledge Atlas</h1>
+
+      <div class="project-meta">
+        <span class="tag">Knowledge Graph</span>
+        <span class="meta-date">2026 &mdash; in progress</span>
+        <span class="chip">python</span>
+        <span class="chip">SQLite FTS5</span>
+        <span class="chip">Cytoscape.js</span>
+      </div>
+
+      <div class="detail-layout">
+
+        <div class="project-body">
+
+          <p class="result-line"><span>Result</span>graph, search and live cells working on PC and phone.</p>
+
+          <h2>What it is for</h2>
+          <p>
+            A personal dictionary and roadmap of what I study: concepts from AI, mathematics and statistics, connected to each other and to their sources. Writing and linking the notes is part of how I learn.
+          </p>
+
+          <h2>What works today</h2>
+          <ul>
+            <li><strong>Book view:</strong> notes organized as chapters, sections and concepts, with formulas and links.</li>
+            <li><strong>Graph view:</strong> concepts and their links as an interactive graph, with filters by chapter, study status and type of link.</li>
+            <li><strong>Search:</strong> full-text search over titles, summaries and text.</li>
+            <li><strong>Live pages:</strong> Python cells that run inside the notes, and small interactive widgets.</li>
+            <li><strong>Phone:</strong> the same interface installed as a web app; pages already visited can be read offline.</li>
+          </ul>
+
+          <h2>In development</h2>
+          <p>
+            Semantic search: sentence embeddings of the notes are already computed, and the next step is to combine them with the full-text search.
+          </p>
+
+        </div>
+
+        <aside class="project-sidebar">
+          <h3>Details</h3>
+          <ul>
+            <li><span>Date</span><span>2026</span></li>
+            <li><span>Type</span><span>Personal project</span></li>
+            <li><span>Status</span><span>In progress</span></li>
+            <li><span>GitHub</span><span>Private repository</span></li>
+          </ul>
+
+          <h3 style="margin-top:1.2rem">Stack</h3>
+          <div class="chip-row" style="margin-top:0.5rem">
+            <span class="chip">python</span>
+            <span class="chip">Starlette</span>
+            <span class="chip">SQLite FTS5</span>
+            <span class="chip">Cytoscape.js</span>
+            <span class="chip">Jupyter kernel</span>
+            <span class="chip">sentence-transformers</span>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Lenox Kasa &mdash; <a href="https://github.com/lennyka">github.com/lennyka</a></p>
+  </footer>
+
+  <script>
+    // Theme
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      const icon = next === 'dark' ? '☀' : '☾';
+      document.querySelectorAll('.theme-btn, .theme-fab').forEach(b => b.textContent = icon);
+      localStorage.setItem('theme', next);
+    }
+    // Hamburger
+    function toggleMenu() {
+      const links = document.querySelector('.nav-links');
+      const btn = document.getElementById('hamburger');
+      links.classList.toggle('open');
+      btn.classList.toggle('open');
+    }
+    // Close menu when a link is clicked
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', () => {
+          document.querySelector('.nav-links').classList.remove('open');
+          document.getElementById('hamburger').classList.remove('open');
+        });
+      });
+      // Restore theme
+      const saved = localStorage.getItem('theme');
+      const theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+        const icon = theme === 'dark' ? '☀' : '☾';
+        document.querySelectorAll('.theme-btn, .theme-fab').forEach(b => b.textContent = icon);
+    });
+  </script>
+
+  <button class="theme-fab" id="theme-fab" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
+</body>
+
+</html>

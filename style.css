@@ -291,6 +291,16 @@ h2.section-title {
 }
 .card-date { font-family: var(--mono); font-size: 0.62rem; color: var(--text3); }
 .card-desc { font-size: 0.79rem; color: var(--text2); line-height: 1.65; flex: 1; }
+.card-result { font-size: 0.76rem; color: var(--text); line-height: 1.55; }
+.card-result span,
+.result-line span {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent2);
+  margin-right: 0.6rem;
+}
 .chip-row { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.2rem; }
 .chip {
   font-family: var(--mono);
@@ -513,6 +523,12 @@ footer a:hover { color: var(--accent); }
   color: var(--text2);
   line-height: 1.75;
   margin-bottom: 0.3rem;
+}
+.project-body .result-line {
+  color: var(--text);
+  border-left: 2px solid var(--accent);
+  padding-left: 0.9rem;
+  margin-bottom: 1.8rem;
 }
 .project-body strong { color: var(--text); font-weight: 600; }
 

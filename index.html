@@ -4,7 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lenox Kasa</title>
+  <title>Lenox Kasa — Data Science &amp; AI</title>
+  <meta name="description" content="Lenox Kasa: M.Sc. student in Data Science and AI at the University of Trieste. Interpretability, deep learning, simulation and HPC." />
+  <meta property="og:title" content="Lenox Kasa — Data Science &amp; AI" />
+  <meta property="og:description" content="Lenox Kasa: M.Sc. student in Data Science and AI at the University of Trieste. Interpretability, deep learning, simulation and HPC." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%236c5ce7%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27monospace%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3Elk%3C/text%3E%3C/svg%3E" />
 
   <script>
     (function () {
@@ -24,6 +29,7 @@
       <a href="index.html" class="nav-logo">lk<span>.</span></a>
       <ul class="nav-links">
         <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="experience.html">Experience</a></li>
         <li><a href="projects/index.html">Projects</a></li>
         <li><a href="#academic">Academic</a></li>
         <li><a href="#cv">CV</a></li>
@@ -43,8 +49,9 @@
       <h1>Lenox Kasa</h1>
       <p class="hero-sub">Data Science &amp; AI &middot; University of Trieste</p>
       <p class="hero-desc">
-        M.Sc. student in Data Science and Artificial Intelligence, focused on foundations of ML and AI.
-        I work at the intersection of deep learning, graph neural networks, and scientific computing.
+        M.Sc. student in Data Science and Artificial Intelligence and AI Strategist Intern at BMW Group.
+        I prototype fast and test whether ideas actually work: interpretability, deep learning on
+        scientific data, simulation and HPC.
       </p>
       <div class="cta-links">
         <a href="https://github.com/lennyka" target="_blank" class="btn btn-primary">GitHub</a>
@@ -63,17 +70,15 @@
 
         <a href="projects/head-atlas.html" class="project-card-standalone">
           <div class="card-header">
-            <h4>Head Atlas</h4>
+            <h4>Attention-Head Interpretability in LLMs</h4>
             <div class="tag-row"><span class="tag">NLP</span><span class="tag">Research</span></div>
           </div>
           <p class="card-date">Feb 2026</p>
-          <p class="card-desc">Extending the HeadPursuit interpretability method to any HuggingFace model, investigating
-            attention head specialization metrics and building new visualizations.</p>
+          <p class="card-desc">How the internal components of LLMs specialize, with a focus on attention heads. Paper in preparation.</p>
           <div class="chip-row">
             <span class="chip">transformers</span>
             <span class="chip">pytorch</span>
-            <span class="chip">huggingface</span>
-          </div>
+            </div>
           <span class="card-arrow">→</span>
         </a>
 
@@ -82,7 +87,7 @@
             <h4>Alzheimer's Classification via GAT + LSTM</h4>
             <div class="tag-row"><span class="tag">GNN</span><span class="tag">Deep Learning</span></div>
           </div>
-          <p class="card-date">Jul 2025</p>
+          <p class="card-date">Jul 2025 &mdash; team project</p>
           <p class="card-desc">Hybrid pipeline converting MRI slices into superpixel graphs, processed with a Graph
             Attention Network, then modeled sequentially with an LSTM for severity classification.</p>
           <div class="chip-row">
@@ -101,7 +106,8 @@
           </div>
           <p class="card-date">March 2026</p>
           <p class="card-desc">Hybrid MPI + OpenMP parallel solver for a 2D five-point stencil heat equation with domain
-            decomposition, halo exchanges, and scaling analysis on Leonardo and Orfeo clusters.</p>
+            decomposition, halo exchanges, and scaling analysis on the Leonardo cluster.</p>
+          <p class="card-result"><span>Result</span>17.9&times; strong-scaling speedup on 16 nodes (1,792 cores) of Leonardo.</p>
           <div class="chip-row">
             <span class="chip">MPI</span>
             <span class="chip">OpenMP</span>
@@ -115,7 +121,7 @@
             <h4>Diffusion for Molecule Generation</h4>
             <div class="tag-row"><span class="tag">Generative</span><span class="tag">GNN</span></div>
           </div>
-          <p class="card-date">2025</p>
+          <p class="card-date">2025 &mdash; team project</p>
           <p class="card-desc">Diffusion model for 3D molecule generation on QM9. Gaussian noise is applied to atom
             coordinates; the reverse process uses an EGNN score model conditioned on atom features.</p>
           <div class="chip-row">
@@ -134,6 +140,7 @@
           <p class="card-date">Sep 2024 &mdash; B.Sc. Thesis</p>
           <p class="card-desc">Analysis and practical study of DINCAE, a convolutional autoencoder for reconstructing
             missing satellite sea-surface temperature data. Compared v1.0 (Python) and v2.0 (Julia).</p>
+          <p class="card-result"><span>Result</span>A contiguous 25% gap is harder to reconstruct than 90% random missing data.</p>
           <div class="chip-row">
             <span class="chip">python</span>
             <span class="chip">julia</span>
@@ -142,16 +149,18 @@
           <span class="card-arrow">→</span>
         </a>
 
-        <a href="projects/quoridor.html" class="project-card-standalone">
+        <a href="projects/gmo.html" class="project-card-standalone">
           <div class="card-header">
-            <h4>Quoridor</h4>
-            <div class="tag-row"><span class="tag">Software Dev</span></div>
+            <h4>Evolving Racing-Car Controllers</h4>
+            <div class="tag-row"><span class="tag">Genetic Programming</span><span class="tag">Simulation</span></div>
           </div>
-          <p class="card-date">Feb 2026</p>
-          <p class="card-desc">Full Java implementation of the Quoridor board game, covering game logic, player AI, and
-            UI, developed as part of the Software Development course.</p>
+          <p class="card-date">2026 &mdash; in progress</p>
+          <p class="card-desc">Steering, throttle and brake controllers evolved as expression trees in a track simulator,
+            single- and multi-objective (NSGA-II).</p>
           <div class="chip-row">
-            <span class="chip">java</span>
+            <span class="chip">python</span>
+            <span class="chip">GP</span>
+            <span class="chip">NSGA-II</span>
           </div>
           <span class="card-arrow">→</span>
         </a>
@@ -225,6 +234,10 @@
 
       </div>
 
+      <p style="font-size:0.84rem;color:var(--text2);margin:1.2rem 0">
+        <strong style="color:var(--text)">Languages:</strong> Italian (native), English (fluent), German (currently learning)
+      </p>
+
       <details class="transcript-accordion">
         <summary>View Full Transcript</summary>
         <div class="transcript-grid">
@@ -278,7 +291,7 @@
       <h2 class="section-title">Curriculum Vitae</h2>
       <hr class="section-divider" />
       <div class="cv-block">
-        <p>Full overview of my academic background, technical skills, and projects.</p>
+        <p>Academic background, experience, skills and projects (PDF). To get in touch, write to me on LinkedIn.</p>
         <a href="cv/cv.pdf" target="_blank" rel="noopener" class="btn btn-primary">Open CV ↗</a>
       </div>
     </section>
@@ -318,10 +331,8 @@
       const saved = localStorage.getItem('theme');
       const theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
-      document.addEventListener('DOMContentLoaded', () => {
         const icon = theme === 'dark' ? '☀' : '☾';
         document.querySelectorAll('.theme-btn, .theme-fab').forEach(b => b.textContent = icon);
-      });
     });
   </script>
 

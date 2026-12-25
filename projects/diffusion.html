@@ -5,6 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Diffusion for Molecule Generation — Lenox Kasa</title>
+  <meta name="description" content="Diffusion model for 3D molecule generation on QM9 with an equivariant graph neural network." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%236c5ce7%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27monospace%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3Elk%3C/text%3E%3C/svg%3E" />
 
   <script>
     (function () {
@@ -24,6 +26,7 @@
       <a href="../index.html" class="nav-logo">lk<span>.</span></a>
       <ul class="nav-links">
         <li><a href="../index.html">Home</a></li>
+        <li><a href="../experience.html">Experience</a></li>
         <li><a href="index.html" class="active">Projects</a></li>
         <li><a href="../index.html#academic">Academic</a></li>
         <li><a href="../index.html#cv">CV</a></li>
@@ -107,9 +110,6 @@
             <li><strong>Realistic energy:</strong> whether the generated geometry has physically plausible energy.</li>
           </ul>
 
-          <h2>Collaborators</h2>
-          <p>Project developed with Kjanija Mersimoski and Mattia Simonutti.</p>
-
         </div>
 
         <aside class="project-sidebar">
@@ -118,7 +118,7 @@
             <li><span>Date</span><span>2025</span></li>
             <li><span>Course</span><span>Probabilistic &amp; Deep ML</span></li>
             <li><span>Dataset</span><span>QM9</span></li>
-            <li><span>GitHub</span><span>—</span></li>
+            <li><span>Type</span><span>Team project</span></li>
           </ul>
 
           <h3 style="margin-top:1.2rem">Stack</h3>
@@ -168,10 +168,8 @@
       const saved = localStorage.getItem('theme');
       const theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
-      document.addEventListener('DOMContentLoaded', () => {
         const icon = theme === 'dark' ? '☀' : '☾';
         document.querySelectorAll('.theme-btn, .theme-fab').forEach(b => b.textContent = icon);
-      });
     });
   </script>
 

@@ -5,6 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>HPC Heat Diffusion — Lenox Kasa</title>
+  <meta name="description" content="Hybrid MPI + OpenMP solver for the 2D heat equation, with scaling results on the Leonardo cluster." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%236c5ce7%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27monospace%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3Elk%3C/text%3E%3C/svg%3E" />
 
   <script>
     (function () {
@@ -24,6 +26,7 @@
       <a href="../index.html" class="nav-logo">lk<span>.</span></a>
       <ul class="nav-links">
         <li><a href="../index.html">Home</a></li>
+        <li><a href="../experience.html">Experience</a></li>
         <li><a href="index.html" class="active">Projects</a></li>
         <li><a href="../index.html#academic">Academic</a></li>
         <li><a href="../index.html#cv">CV</a></li>
@@ -56,6 +59,8 @@
 
         <div class="project-body">
 
+          <p class="result-line"><span>Result</span>17.9&times; strong-scaling speedup from 1 to 16 nodes of Leonardo (112% efficiency); weak scaling stays above 94% up to 16 nodes. Solver loop time, start-up excluded.</p>
+
           <h2>Overview</h2>
           <p>
             Part of the <strong>High-Performance Computing (HPC)</strong> course, this project focuses on solving the 2D
@@ -68,39 +73,41 @@
           <h2>Implementation</h2>
           <ul>
             <li>
-              <strong>Hybrid parallelism:</strong> MPI is used for inter-node communication (distributing rows of the 2D
-              grid across processes),
-              while OpenMP parallelizes the inner loops within each node across threads.
+              <strong>Hybrid parallelism:</strong> MPI distributes patches of the grid across processes, while OpenMP
+              parallelizes the loops inside each patch.
             </li>
             <li>
-              <strong>Halo exchanges:</strong> At each time step, neighboring MPI processes exchange boundary rows
-              (ghost cells)
-              to ensure correct stencil computation at process boundaries.
+              <strong>Domain decomposition:</strong> the grid is split across a 2D layout of MPI ranks, chosen to minimize
+              the halo data exchanged per unit of computation.
             </li>
             <li>
-              <strong>Periodic boundary conditions:</strong> Optional support for periodic boundaries, wrapping the grid
-              edges.
+              <strong>Halo exchange:</strong> neighboring ranks exchange boundary rows and columns with non-blocking
+              communication, overlapped with the update of the inner points.
             </li>
             <li>
-              <strong>Domain decomposition:</strong> The 2D grid is decomposed along one axis across MPI ranks,
-              balancing load across processes.
+              <strong>Periodic boundary conditions:</strong> optional, wrapping the grid edges.
             </li>
           </ul>
 
-          <h2>Profiling and analysis</h2>
+          <h2>Scaling on Leonardo</h2>
+          <ul>
+            <li>
+              <strong>Strong scaling</strong> (30000&times;30000 grid, 1000 iterations, 112 cores per node): 40.89 s on
+              1 node, 2.29 s on 16 nodes. The speedup is superlinear because smaller patches fit better in the L3 cache.
+            </li>
+            <li>
+              <strong>Weak scaling:</strong> time stays between 9.5 and 10.2 s from 1 to 16 nodes.
+            </li>
+            <li>
+              <strong>Thread scaling:</strong> 27.7&times; on 112 threads of one node, limited by memory bandwidth: the
+              stencil is memory-bound.
+            </li>
+          </ul>
           <p>
-            Strong and weak scaling experiments were conducted on the <strong>Leonardo</strong> and
-            <strong>Orfeo</strong> HPC clusters.
-            Shell scripts automate multi-node job submission; Python notebooks post-process timing data and produce
-            scaling plots.
-            Valgrind cache profiling was used to identify memory bottlenecks and optimize data access patterns.
-          </p>
-
-          <h2>Key findings</h2>
-          <p>
-            The hybrid approach achieves near-linear strong scaling up to a moderate number of processes, after which
-            communication overhead begins to dominate. Weak scaling remained efficient across the tested configurations,
-            confirming that the domain decomposition strategy effectively balances computation and communication.
+            Thread scaling was also tested on the <strong>Orfeo</strong> cluster, and cache behavior was profiled with
+            Valgrind (cachegrind). Full tables and plots are in the
+            <a href="https://github.com/lennyka/HPC_project/blob/main/docs/Scaling.md" target="_blank" rel="noopener"
+              style="color:var(--accent2)">scaling analysis</a>.
           </p>
 
         </div>
@@ -163,10 +170,8 @@
       const saved = localStorage.getItem('theme');
       const theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
-      document.addEventListener('DOMContentLoaded', () => {
         const icon = theme === 'dark' ? '☀' : '☾';
         document.querySelectorAll('.theme-btn, .theme-fab').forEach(b => b.textContent = icon);
-      });
     });
   </script>
 
